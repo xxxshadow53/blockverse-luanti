@@ -155,6 +155,9 @@ public class UnzipService extends IntentService {
 				}
 				publishProgress(notificationBuilder, R.string.loading, 100 * ++per / size);
 				File destFile = new File(userDataDirectory, ze.getName());
+				File parent = destFile.getParentFile();
+				if (parent != null && !parent.exists() && !parent.mkdirs())
+					throw new IOException("Could not create directory: " + parent);
 				try (OutputStream outputStream = new FileOutputStream(destFile)) {
 					while ((readLen = zipInputStream.read(readBuffer)) != -1) {
 						outputStream.write(readBuffer, 0, readLen);

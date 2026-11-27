@@ -119,6 +119,15 @@ tasks.register("prepareAssets") {
 		copy {
 			from "${localeFolder}" into "${assetsFolder}/locale"
 		}
+		// Kagan_RobCraft: BLOCKVERSE oyununu APK'ya paketle.
+		copy {
+			from "${projRoot}/games/kagan_robcraft" into "${assetsFolder}/games/kagan_robcraft"
+		}
+		// Yeni kurulumda oyun otomatik secilsin.
+		file("${assetsFolder}/minetest.conf").text =
+			"# Kagan_RobCraft varsayilan ayarlari\n" +
+			"menu_last_game = kagan_robcraft\n" +
+			"mapgen = v5\n"
 
 		file("${assetsFolder}/.nomedia").text = ""
 	}
