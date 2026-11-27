@@ -3,8 +3,8 @@ apply plugin: 'com.android.application'
 android {
 	ndkVersion "$ndk_version"
 	defaultConfig {
-		applicationId 'net.minetest.minetest'
-		minSdkVersion 21
+		applicationId 'com.kagan.robcraft'
+		minSdkVersion 28
 		compileSdk = 36
 		targetSdkVersion 36
 		versionName "${versionMajor}.${versionMinor}.${versionPatch}"
@@ -44,7 +44,7 @@ android {
 		abi {
 			enable true
 			reset()
-			include 'armeabi-v7a', 'arm64-v8a', 'x86', 'x86_64'
+			include 'arm64-v8a'
 		}
 	}
 
@@ -72,8 +72,19 @@ fileTree("${projRoot}/po").include("**/*.po").grep {
 	localeTasks << task
 }
 
+// Kagan_RobCraft: msgfmt (gettext) Windows derleme makinesinde yoksa çevirileri atla.
+def msgfmtAvailable = false
+try {
+	def check = ["msgfmt", "--version"].execute()
+	check.waitFor()
+	msgfmtAvailable = check.exitValue() == 0
+} catch (Exception ignored) {
+	msgfmtAvailable = false
+}
+
 tasks.register("compileTranslations") {
-	dependsOn localeTasks
+	if (msgfmtAvailable)
+		dependsOn localeTasks
 }
 
 def assetsFolder = layout.buildDirectory.dir("assets").get().asFile
